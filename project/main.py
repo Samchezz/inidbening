@@ -184,6 +184,23 @@ class Application:
         # Activates/deactivates dark mode
         self.color_scheme.add_event_cb(self.on_change_color_scheme, lv.EVENT.VALUE_CHANGED, None)
 
+        self.reset = lv.button(self.tile3)
+        self.reset.align(lv.ALIGN.BOTTOM_RIGHT, 0, 0)
+        self.reset_label = lv.label(self.reset)
+        self.reset_label.set_text("Reset")
+        self.reset.add_event_cb(self.reset_clicked, lv.EVENT.CLICKED, None)
+
+
+    def reset_clicked(self, _event):
+        with open("settings.txt", "r") as s:
+            self.transport_type.set_selected(self.transport_type.get_option_index(s.readline().strip()))
+            self.color_scheme.set_selected(self.color_scheme.get_option_index(s.readline().strip()))
+        self.on_change_color_scheme(None)
+        self.update_departures()
+
+        
+
+
 
     def update_departures(self, update=None):
 
@@ -234,10 +251,9 @@ class Application:
         apply_tile_colors(self.tile1, dark)
         apply_tile_colors(self.tile2, dark)
         apply_tile_colors(self.tile3, dark)
-        self.save_default_settings()
 
     def on_change_transport_type(self, _event):
-        self.save_default_settings()
+        self.update_departures()
 
     def save_default_settings(self):
         with open("settings.txt", "w") as s:
