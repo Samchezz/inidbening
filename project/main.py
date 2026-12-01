@@ -184,6 +184,18 @@ class Application:
         # Activates/deactivates dark mode
         self.color_scheme.add_event_cb(self.on_change_color_scheme, lv.EVENT.VALUE_CHANGED, None)
 
+        # Wifi Check: Button
+        self.wifi_check = lv.button(self.tile3)
+        self.wifi_check.align(lv.ALIGN.BOTTOM_LEFT, 10, -10)
+        self.wifi_check.set_size(80, 20)
+        self.wifi_check.add_event_cb(self.on_check_wifi, lv.EVENT.CLICKED, None)
+
+        # Wifi Check: Label
+        self.wifi_check_l = lv.label(self.tile3)
+        self.wifi_check_l.set_text("Check WiFi")
+        self.wifi_check_l.set_style_text_font(lv.font_montserrat_14, 0)
+        self.wifi_check_l.align(lv.ALIGN.BOTTOM_LEFT, 10, -10)
+
         self.reset = lv.button(self.tile3)
         self.reset.align(lv.ALIGN.BOTTOM_RIGHT, 0, 0)
         self.reset_label = lv.label(self.reset)
@@ -207,7 +219,7 @@ class Application:
         # Check that a stop has been selected
         if self.selected_stop_id is None:
             log("No stop selected")
-            return
+            # return
 
         # Check Wi-Fi connection
         if self.wifi.wifi_conection() is True:
@@ -219,7 +231,7 @@ class Application:
 
                 # Get formatted departures from Trafiklab
                 departures = get_filtered_departures(
-                    self.selected_stop_id,
+                    740032188,
                     selected_transport
                 )
 
@@ -239,9 +251,11 @@ class Application:
             except Exception as error:
                 log("Can not get departures: %r" % (error,))
 
-
-
-
+    def on_check_wifi(self, _event):
+        if (self.wifi.wifi_conection() == True):
+            self.wifi_check_l.set_text("Connected")
+        else:
+            self.wifi_check_l.set_text("Not Connected")
 
     def on_change_color_scheme(self, _event):
         dark = True
