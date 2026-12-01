@@ -75,7 +75,7 @@ class Application:
         
         # Titel
         self.tile1_label = lv.label(self.tile1)
-        self.tile1_label.set_text("Public Transport:")
+        self.tile1_label.set_text("Public Transport")
         self.tile1_label.set_style_text_font(lv.font_montserrat_28, 0)
         self.tile1_label.center()
         with open ("settings.txt","r") as s:
@@ -95,7 +95,7 @@ class Application:
             
         #Version
         self.version_label = lv.label(self.tile1)
-        self.version_label.set_text("Version: 1.0")
+        self.version_label.set_text("Version: 1.5")
         self.version_label.set_style_text_font(lv.font_montserrat_14, 0)
         self.version_label.align(lv.ALIGN.BOTTOM_LEFT, 10, -10)
         # self.version_label.set_style_text_color(lv.color_hex(0x000000), 0)
