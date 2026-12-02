@@ -48,10 +48,76 @@ class Application:
         results = []
 
         for stop in self.stops:
-         if search_text in stop["name"].lower():
-            results.append(stop)
+            if search_text in stop["name"].lower():
+                results.append(stop)
 
         return results
+
+    def on_stop_search_focus(self, event):
+        self.keyboard.set_textarea(self.stop_search)
+        self.keyboard.remove_flag(lv.obj.FLAG.HIDDEN)
+
+
+    def on_keyboard_event(self, event):
+        self.keyboard.add_flag(lv.obj.FLAG.HIDDEN)
+        self.keyboard.set_textarea(None)
+    
+    def on_stop_search(self, _event):
+        search_text = self.stop_search.get_text()
+
+        # Clear previous results
+        self.stop_results.clean()
+
+        if not search_text.strip():
+            self.stop_results.set_size(500, 1)
+            return
+
+        # Find matching stops
+        results = self.search_stops(search_text)
+
+        
+        self.current_search_results = results[:4]
+
+        self.stop_results.set_size(
+            500,
+            max(1, len(self.current_search_results)) * 38
+        )
+
+        for i, stop in enumerate(self.current_search_results):
+            button = lv.button(self.stop_results)
+            button.set_size(480, 35)
+            button.align(lv.ALIGN.TOP_LEFT, 0, i * 38)
+
+            label = lv.label(button)
+            label.set_text(stop["name"])
+            label.center()
+
+            button.add_event_cb(
+                self.on_stop_result_clicked,
+                lv.EVENT.CLICKED,
+                None
+            )
+
+    def on_stop_result_clicked(self, event):
+        button = event.get_target()
+        label = button.get_child(0)
+        stop_name = label.get_text()
+
+        for stop in self.current_search_results:
+            if stop["name"] == stop_name:
+                self.select_stop(stop)
+                break
+
+        self.selected_stop_label.set_text(
+            "Selected stop: " + self.selected_stop_name
+        )
+
+        self.keyboard.add_flag(lv.obj.FLAG.HIDDEN)
+        self.keyboard.set_textarea(None)
+
+        self.stop_results.clean()
+        self.stop_results.set_size(500, 1)
+        self.stop_search.set_text("")
     
     def select_stop(self, stop):
         self.selected_stop_id = stop["id"]
@@ -60,6 +126,7 @@ class Application:
         log("Selected stop: %s" % self.selected_stop_name)
 
         self.update_departures()
+
 
     def create_ui(self):
         'Function: Creates UI'
@@ -81,7 +148,7 @@ class Application:
         with open ("settings.txt","r") as s:
             s.readline()
             dark = True
-            if (s.readline() == "Light"):
+            if (s.readline().strip() == "Light"):
                 dark = False
             apply_tile_colors(self.tile1, dark)
 
@@ -114,20 +181,76 @@ class Application:
         self.tile2_label.set_style_text_font(lv.font_montserrat_28, 0)
         self.tile2_label.align(lv.ALIGN.TOP_MID, 0, 10)
 
+        # Departures table
         self.table = lv.table(self.tile2)
         self.table.set_row_count(5)
         self.table.set_column_count(5)
-        self.table.set_size(500,350)
-        self.table.align(lv.ALIGN.TOP_MID, 0, 50)
+        self.table.set_size(500, 300)
+        self.table.align(lv.ALIGN.TOP_MID, 0, 115)
+
         for i in range(5):
             self.table.set_column_width(i, 100)
 
-        self.table.set_cell_value(0,0, "Time:")
-        self.table.set_cell_value(0,1, "Line:")
-        self.table.set_cell_value(0,2, "Dest.:")
-        self.table.set_cell_value(0,3, "Status:")
-        self.table.set_cell_value(0,4, "Tran.:")
+        self.table.set_cell_value(0, 0, "Time:")
+        self.table.set_cell_value(0, 1, "Line:")
+        self.table.set_cell_value(0, 2, "Dest.:")
+        self.table.set_cell_value(0, 3, "Status:")
+        self.table.set_cell_value(0, 4, "Tran.:")
 
+        # Selected stop
+        self.selected_stop_label = lv.label(self.tile2)
+        self.selected_stop_label.set_text(
+            "Selected stop: " + self.selected_stop_name
+        )
+        self.selected_stop_label.align(lv.ALIGN.TOP_LEFT, 10, 45)
+
+        # Search field
+        self.stop_search = lv.textarea(self.tile2)
+        self.stop_search.set_one_line(True)
+        self.stop_search.set_placeholder_text("Search for a stop...")
+        self.stop_search.set_size(500, 35)
+        self.stop_search.align(lv.ALIGN.TOP_MID, 0, 70)
+        self.stop_search.add_event_cb(
+            self.on_stop_search,
+            lv.EVENT.VALUE_CHANGED,
+            None
+        )
+
+        # Search results
+        self.stop_results = lv.obj(self.tile2)
+        self.stop_results.set_size(500, 1)
+        self.stop_results.align(lv.ALIGN.TOP_MID, 0, 110)
+       
+
+
+        # Virtual keyboard
+        self.keyboard = lv.keyboard(self.tile2)
+        self.keyboard.set_size(600, 180)
+        self.keyboard.align(lv.ALIGN.BOTTOM_MID, 0, 0)
+        self.keyboard.set_textarea(self.stop_search)
+        self.keyboard.add_flag(lv.obj.FLAG.HIDDEN)
+
+        # Show keyboard when search field is focused
+        self.stop_search.add_event_cb(
+            self.on_stop_search_focus,
+            lv.EVENT.CLICKED,
+            None
+        )
+
+        # Hide keyboard when OK or Cancel is pressed
+        self.keyboard.add_event_cb(
+            self.on_keyboard_event,
+            lv.EVENT.READY,
+            None
+        )
+        self.keyboard.add_event_cb(
+            self.on_keyboard_event,
+            lv.EVENT.CANCEL,
+            None
+        )
+
+
+    
 
 
 
@@ -141,7 +264,7 @@ class Application:
         with open ("settings.txt","r") as s:
             s.readline()
             dark = True
-            if (s.readline() == "Light"):
+            if (s.readline().strip() == "Light"):
                 dark = False
             apply_tile_colors(self.tile3, dark)
         
@@ -219,7 +342,7 @@ class Application:
         # Check that a stop has been selected
         if self.selected_stop_id is None:
             log("No stop selected")
-            # return
+            return
 
         # Check Wi-Fi connection
         if self.wifi.wifi_conection() is True:
@@ -231,7 +354,7 @@ class Application:
 
                 # Get formatted departures from Trafiklab
                 departures = get_filtered_departures(
-                    740032188,
+                    self.selected_stop_id,
                     selected_transport
                 )
 
