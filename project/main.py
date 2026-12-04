@@ -99,7 +99,7 @@ class Application:
             )
 
     def on_stop_result_clicked(self, event):
-        button = event.get_target()
+        button = event.get_target_obj()
         label = button.get_child(0)
         stop_name = label.get_text()
 
@@ -180,6 +180,17 @@ class Application:
         self.tile2_label.set_text("Departures")
         self.tile2_label.set_style_text_font(lv.font_montserrat_28, 0)
         self.tile2_label.align(lv.ALIGN.TOP_MID, 0, 10)
+
+        # Refresh: Button
+        self.refresh_button = lv.button(self.tile2)
+        self.refresh_button.align(lv.ALIGN.BOTTOM_LEFT, 10, -10)
+        self.refresh_button.set_size(100, 30)
+        self.refresh_button.add_event_cb(self.on_refresh, lv.EVENT.CLICKED, None)
+
+        # Refresh: Label
+        self.refresh_button_l = lv.label(self.refresh_button)
+        self.refresh_button_l.set_text("Refresh")
+        self.refresh_button_l.set_style_text_font(lv.font_montserrat_14, 0)
 
         # Departures table
         self.table = lv.table(self.tile2)
@@ -310,20 +321,27 @@ class Application:
         # Wifi Check: Button
         self.wifi_check = lv.button(self.tile3)
         self.wifi_check.align(lv.ALIGN.BOTTOM_LEFT, 10, -10)
-        self.wifi_check.set_size(80, 20)
+        self.wifi_check.set_size(135, 30)
         self.wifi_check.add_event_cb(self.on_check_wifi, lv.EVENT.CLICKED, None)
 
         # Wifi Check: Label
-        self.wifi_check_l = lv.label(self.tile3)
+        self.wifi_check_l = lv.label(self.wifi_check)
         self.wifi_check_l.set_text("Check WiFi")
         self.wifi_check_l.set_style_text_font(lv.font_montserrat_14, 0)
-        self.wifi_check_l.align(lv.ALIGN.BOTTOM_LEFT, 10, -10)
 
+        # Reset button
         self.reset = lv.button(self.tile3)
         self.reset.align(lv.ALIGN.BOTTOM_RIGHT, 0, 0)
         self.reset_label = lv.label(self.reset)
         self.reset_label.set_text("Reset")
         self.reset.add_event_cb(self.reset_clicked, lv.EVENT.CLICKED, None)
+
+        # Save button
+        self.save = lv.button(self.tile3)
+        self.save.align(lv.ALIGN.BOTTOM_MID, 0, 0)
+        self.save_label = lv.label(self.save)
+        self.save_label.set_text("Save")
+        self.save.add_event_cb(self.save_default_settings, lv.EVENT.CLICKED, None)
 
 
     def reset_clicked(self, _event):
@@ -333,8 +351,8 @@ class Application:
         self.on_change_color_scheme(None)
         self.update_departures()
 
-        
-
+    def on_refresh(self, _event):
+        self.update_departures()
 
 
     def update_departures(self, update=None):
@@ -349,7 +367,7 @@ class Application:
             try:
                 # Get selected transport type
                 selected_transport = [
-                    "ALL", "BUS", "TRAIN", "FERRY", "BOAT"
+                    "ALL", "BUS", "TRAIN", "FERRY"
                 ][self.transport_type.get_selected()]
 
                 # Get formatted departures from Trafiklab
@@ -392,10 +410,12 @@ class Application:
     def on_change_transport_type(self, _event):
         self.update_departures()
 
-    def save_default_settings(self):
+    def save_default_settings(self, _event):
+
+        transport_types = ["All", "Bus", "Train", "Ferry"]
+        color_schemes = ["Light", "Dark"]
         with open("settings.txt", "w") as s:
-            log("fixar snart")
-            #s.write(f"{self.transport_type.get_selected_str(None,64)}\n{self.color_scheme.get_selected_str(None,64)}")
+            s.write(f"{transport_types[self.transport_type.get_selected()]}\n{color_schemes[self.color_scheme.get_selected()]}\n")
 
 
 try:
