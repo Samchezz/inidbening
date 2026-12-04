@@ -1,6 +1,16 @@
 ## Introduction
 
-This program is designed to give general traffic information for different transport types in the Karlskrona area using the Trafiklab Realtime API on an ESP32 Microcontroller. It also utilizes PlatformIO to send the project to the device and help it run.
+This program is designed to give general traffic information for different transport types in the Karlskrona area. It solvs problem with opening an app or a website for seeing the departures data. Using the Trafiklab Realtime API on an ESP32 Microcontroller. It shows us a departures screen from different stops. It also utilizes PlatformIO to send the project to the device and help it run.
+
+### Getting started
+
+Clone github repository to VScode. Create a new file secrets.py with WiFi name and passward, in addition add API key.
+
+WIFI_SSID = ""
+WIFI_PASSWORD = ""
+TRAFIKLAB_API_KEY = ""
+
+Do not push this file to github.
 
 ### Dependencies
 
@@ -12,19 +22,23 @@ It's also exclusively meant to run on an ESP32 Microcontroller device. How to se
 
 First, plug in the device. Next, make sure it isnt currently active. This is done by holding down the left side of the big reset button at the bottom of your device while at the same time pressing the right side of said button. When this is performed successfully the screen should go fully dark whilst the red light remains on and blinking. Then, save your project and select **"PlatformIO"** in the menu on the left. It should open up a screen with a bunch of folders like this. Next, click the **"Deploy complete project"** button within the **"Custom"** folder. In the terminal it should show the progress of your upload. Wait until you see "Success" in green text and then press the right side of the reset button to turn on the device again.
 
+The startupprocedure: the walcome page is the first thing you will see. Swipe left to departures screen, there you can search after different departures stopps. You can also see a refresh button to refrash the departures screen or wait for 60 secods and it will updates itself. By swiping left one more time you can see the settings page where you can choose Dark or Light mode and different transportations type and make them default.
+
+Program can not take arguments or modes, all settings configurations is made on the third page.
 
 ## Features
-[X] **US1.1:** As a user, I want to see a starting screen displaying the project name, current program version, group number, and members' names.
-[X] **US1.2B:** As a user, I want to see the departure screen showing departure data: departure time, line, destination, and departure status for any destinations in Karlskrona using live data from Trafiklab (https://www.trafiklab.se/sv/api/our-apis/trafiklab-realtime-apis/). Tile 
-[X] **US2.1:** As a user, I want to navigate between different screens by sliding a finger over the touchscreen.
-[X] **US3.1:** As a user, I want to access a settings screen.
-[ ] **US3.2C:** As a user, I want to search and select different stops for US1.2B.
-[X] **US3.3:** As a user, I want to select a transport type (bus, train, ferry, and all) using a dropdown.
-[ ] **US3.4:** As a user, I want to save my current settings as the default and have them restored when the device restarts.
-[X] **US3.5:** As a user, I want to reset my current settings to the stored default settings.
-[X] **US4.1:** As a user, I want the live departure data to update automatically in 60 seconds.
-[X] **US4.2B:** As a user, I want to manually refresh the departure data with a button in the settings screen.
-[X] **US4.3:** As a user, I want to see the current Wi-Fi connection and live data status on the settings screen.
-[ ] **US5.1:** As a user, I want to access a journey selection screen.
-[ ] **US5.2B:** As a user, I want to search for and select a starting stop and a final destination stop for US5.3.
-[ ] **US5.3B:** As a user, I want to see the top matching journey, based on arrival time to the final destination, that shows the departure time for each intermediate stop where I must change transportation.
+
+- [x] **US1.1:** As a user, I want to see a starting screen displaying the project name, current program version, group number, and members' names.
+- [x] **US1.2B:** As a user, I want to see the departure screen showing departure data: departure time, line, destination, and departure status for any destinations in Karlskrona using live data from Trafiklab (https://www.trafiklab.se/sv/api/our-apis/trafiklab-realtime-apis/). Tile
+- [x] **US2.1:** As a user, I want to navigate between different screens by sliding a finger over the touchscreen.
+- [x] **US3.1:** As a user, I want to access a settings screen.
+- [x] **US3.2C:** As a user, I want to search and select different stops for US1.2B.
+- [x] **US3.3:** As a user, I want to select a transport type (bus, train, ferry, and all) using a dropdown.
+- [x] **US3.4:** As a user, I want to save my current settings as the default and have them restored when the device restarts.
+- [x] **US3.5:** As a user, I want to reset my current settings to the stored default settings.
+- [x] **US4.1:** As a user, I want the live departure data to update automatically in 60 seconds.
+- [x] **US4.2B:** As a user, I want to manually refresh the departure data with a button in the settings screen.
+- [x] **US4.3:** As a user, I want to see the current Wi-Fi connection and live data status on the settings screen.
+- [ ] **US5.1:** As a user, I want to access a journey selection screen.
+- [ ] **US5.2B:** As a user, I want to search for and select a starting stop and a final destination stop for US5.3.
+- [ ] **US5.3B:** As a user, I want to see the top matching journey, based on arrival time to the final destination, that shows the departure time for each intermediate stop where I must change transportation.
