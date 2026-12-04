@@ -1,0 +1,316 @@
+[
+    {
+        "id": "740011100",
+        "name": "Mölletorp",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011168",
+        "name": "Nävragöl",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011166",
+        "name": "Nättraby skola",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011165",
+        "name": "Nättraby Dalby",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011061",
+        "name": "Mjövikstrandsv",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011344",
+        "name": "Senoren vägskäl",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740035348",
+        "name": "Stubbemåla/Råsen vsk",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011210",
+        "name": "Ramdala",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011253",
+        "name": "Allatorp",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011293",
+        "name": "Rödeby Ek",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740025942",
+        "name": "Gängletorp",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011306",
+        "name": "Bostorp",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740011305",
+        "name": "S Binga",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740040917",
+        "name": "Karlskrona Amiralitetstorget",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740098298",
+        "name": "Fågelmara",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740001537",
+        "name": "Bergåsa station",
+        "transport_modes": [
+            "BUS",
+            "TRAIN"
+        ]
+    },
+    {
+        "id": "740025541",
+        "name": "Nättraby kyrka",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740074573",
+        "name": "Grönadals brygga",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740074579",
+        "name": "Alvarsmåla",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740074440",
+        "name": "Wämöparken brygga",
+        "transport_modes": [
+            "BOAT"
+        ]
+    },
+    {
+        "id": "740074437",
+        "name": "Pottholmen brygga",
+        "transport_modes": []
+    },
+    {
+        "id": "740074438",
+        "name": "Saltö Fiskhamn brygga",
+        "transport_modes": [
+            "BOAT"
+        ]
+    },
+    {
+        "id": "740074431",
+        "name": "Skeppsbron brygga",
+        "transport_modes": [
+            "BOAT"
+        ]
+    },
+    {
+        "id": "740074432",
+        "name": "Björkholmen brygga",
+        "transport_modes": [
+            "BOAT"
+        ]
+    },
+    {
+        "id": "740098084",
+        "name": "Karlskrona",
+        "transport_modes": [
+            "BOAT",
+            "BUS",
+            "TRAIN"
+        ]
+    },
+    {
+        "id": "740001062",
+        "name": "Fågelmara",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740078775",
+        "name": "Trummenäs Camping",
+        "transport_modes": []
+    },
+    {
+        "id": "740031827",
+        "name": "Kungsmarken centrum",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031828",
+        "name": "Gullaberg",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031825",
+        "name": "Kungsmarken B-huset",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031826",
+        "name": "Kungsmarken A-huset",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031829",
+        "name": "Marieberg",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031831",
+        "name": "Kyrkogården",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031834",
+        "name": "Ekedalsvägen",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031835",
+        "name": "Ga Riksvägen",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031832",
+        "name": "Hälsovägen",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031833",
+        "name": "Knösövägen",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031816",
+        "name": "Sparre",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031817",
+        "name": "Alamedan",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031814",
+        "name": "Af Chapmangymnasiet",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031815",
+        "name": "Drottninggatan",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031823",
+        "name": "Ankaret",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031824",
+        "name": "Kungsmarken C-huset",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031821",
+        "name": "Varvet",
+        "transport_modes": [
+            "BUS"
+        ]
+    },
+    {
+        "id": "740031805",
+        "name": "Södra Hässlegården",
+        "transport_modes": [
+            "BUS"
+        ]
+    }
+]

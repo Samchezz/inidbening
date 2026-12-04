@@ -27,7 +27,7 @@ class Application:
 
     def load_stops(self):
         try:
-            with open ("karlskrona_stops_app.json", "r") as file:
+            with open ("karlskrona_stops_app.json", encoding="utf-8") as file:
                 self.stops = json.load(file)
 
             self.selected_stop_id = self.stops[0]["id"]
